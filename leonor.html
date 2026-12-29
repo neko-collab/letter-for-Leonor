@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma carta para Leonor 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe4ee, #fff4f6, #fce1ed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  padding: 25px 12px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #f28bb0;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  font-family: 'Allura', cursive;
+  color: #c65d86;
+  font-size: 48px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #b87991;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  position: relative;
+  width: 290px;
+  height: 190px;
+  background: #f5a9c4;
+  margin: 50px auto 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px #d98cae66;
+  transition: transform .3s;
+}
+
+.envelope:hover { transform: translateY(-5px); }
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 145px solid transparent;
+  border-right: 145px solid transparent;
+  border-top: 110px solid #e989ac;
+  transform-origin: top;
+  transition: transform .7s;
+  z-index: 3;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "♥️";
+  position: absolute;
+  top: 80px;
+  left: 130px;
+  color: white;
+  font-size: 30px;
+  z-index: 4;
+  transition: opacity .3s;
+}
+
+.envelope.open::after { opacity: 0; }
+
+.flap-text {
+  position: absolute;
+  width: 100%;
+  top: 125px;
+  color: white;
+  font-size: 14px;
+  z-index: 2;
+}
+
+button {
+  border: none;
+  background: #d96e99;
+  color: white;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #d96e9944;
+}
+
+button:hover { background: #c65d86; }
+
+.letter {
+  display: none;
+  background: #fffaf7;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px #b66c8b30;
+  text-align: left;
+  color: #735363;
+  line-height: 1.9;
+  animation: appear .8s ease;
+  border: 2px solid #f8d6e2;
+  margin-top: 25px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter h2 {
+  font-family: 'Allura', cursive;
+  color: #c65d86;
+  font-size: 38px;
+  margin: 0 0 15px;
+}
+
+.letter p { margin-bottom: 17px; }
+
+.signature {
+  font-family: 'Allura', cursive;
+  font-size: 32px;
+  color: #c65d86;
+  text-align: right;
+  margin-top: 20px;
+}
+
+.decor {
+  text-align: center;
+  color: #e99bb7;
+  font-size: 22px;
+  margin: 15px;
+}
+
+@media(max-width: 380px) {
+  .letter { padding: 22px 17px; font-size: 14px; }
+  .envelope { transform: scale(.9); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>For Leonor 💗</h1>
+  <div class="subtitle">A little letter from Neni, with love 🌷</div>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="flap-text">For my sweet Leonor ♡</div>
+  </div>
+
+  <button id="openBtn" onclick="openLetter()">
+    Open your little letter 💌
+  </button>
+
+  <div class="letter" id="letter">
+    <div class="decor">🌷 ♡ 🌸 ♡ 🌷</div>
+
+    <h2>Querida Leonor,</h2>
+
+    <p>
+      Eu não consegui escrever-te uma carta e entregá-la pessoalmente,
+      porque estamos longe... mas posso escrever-te uma carta digital.
+    </p>
+
+    <p>
+      Fazes-me lembrar a minha infância. O meu pai ama-me muito,
+      tal como o teu pai te ama. E eu amo o meu pai mais do que
+      qualquer coisa e qualquer pessoa neste mundo. Uma coisa que
+      temos em comum é que temos os melhores pais do mundo.
+    </p>
+
+    <p>
+      A minha mãe também costumava bater-me muito porque eu era
+      muito traquina quando era pequena 👀. Mas ouvi do teu pai
+      que és uma menina muito fofinha e muito, muito bem-comportada,
+      nada traquina como eu. Haha.
+    </p>
+
+    <p>
+      Sei que dói quando alguém nos bate sem qualquer motivo.
+      Mas quero que não fiques triste por causa disso. Quando te
+      sentires triste, fecha os olhos e pensa no teu pai a lutar
+      por ti. Eu costumava fazer o mesmo.
+    </p>
+
+    <p>
+      Por último, há tantas coisas que te quero dizer. Mas tu és
+      muito fofinha. És linda. És bondosa. És valiosa. És a mais
+      bonita de todas. Podes sempre partilhar comigo os teus
+      sentimentos. Estou sempre aqui para ti. 💗
+    </p>
+
+    <p>
+      Muito amor para a menina mais bonita que conheço e de quem
+      ouvi falar através do teu pai.
+    </p>
+
+    <div class="signature">
+      Tua,<br>Neni 💗
+    </div>
+
+    <div class="decor">🌸 ♡ 🌷 ♡ 🌸</div>
+  </div>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("letter").style.display = "block";
+  document.getElementById("openBtn").style.display = "none";
+
+  setTimeout(() => {
+    document.getElementById("letter").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 300);
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["♡", "♥️", "✿", "💕"][Math.floor(Math.random()*4)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
